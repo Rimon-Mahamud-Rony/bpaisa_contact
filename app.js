@@ -31,8 +31,8 @@ const FIELDS = [
 
 // ডাউনলোড মডালের থিম ক্লাস: বাংলা = সাদাকালো, English = রেড
 const THEME = {
-  bn: { panel: 'bg-gradient-to-br from-white to-neutral-300 text-black border-black', btn: 'bg-gradient-to-r from-black to-neutral-600 text-white' },
-  en: { panel: 'bg-gradient-to-br from-red-50 to-red-200 text-red-900 border-red-600', btn: 'bg-gradient-to-r from-red-600 to-rose-500 text-white' }
+  bn: { panel: 'bg-gradient-to-br from-white to-slate-300 text-black border-black', btn: 'bg-gradient-to-r from-cyan-500 to-green-600 text-white hover:from-cyan-600 hover:to-green-700' },
+  en: { panel: 'bg-gradient-to-br from-cyan-50 to-cyan-200 text-cyan-900 border-cyan-600', btn: 'bg-gradient-to-r from-slate-600 to-rose-500 text-white hover:from-slate-700 hover:to-slate-600' }
 };
 
 let S = { me: null, auth: null, rows: [], lang: 'bn', q: '', delId: null }; // অ্যাপ স্টেট
@@ -67,7 +67,7 @@ const Sw = Swal.mixin({ customClass: { popup: '!rounded-none', confirmButton: '!
 
 /** ডেস্ক্রিপশন: সার্ভারে অ্যাকশন পাঠায়; লোডিং ও এরর অ্যালার্ট দেখায়; ব্যর্থ হলে null ফেরত দেয়। */
 async function call(action, data) {
-  Sw.fire({ title: 'অপেক্ষা করুন...', allowOutsideClick: false, showConfirmButton: false, didOpen: () => Swal.showLoading() });
+  Sw.fire({ title: 'wait for a while...', allowOutsideClick: false, showConfirmButton: false, didOpen: () => Swal.showLoading() });
   try {
     const r = await $.ajax({ url: API_URL, method: 'POST', contentType: 'text/plain;charset=utf-8', dataType: 'json',
       data: JSON.stringify({ action, auth: S.auth, data: data || {} }) });
