@@ -12,14 +12,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- ফন্ট সেটিং: কাস্টম CSS নয়, টেইলউইন্ড কনফিগ -->
-  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['"PT Serif"', 'serif'] } } } }</script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['"PT Serif"', '"Noto Serif Bengali"', 'serif'] } } } }</script>
 </head>
-<body class="font-sans min-h-screen bg-gradient-to-br from-sky-100 via-cyan-50 to-sky-200 text-slate-800 text-sm">
+<body class="font-sans min-h-screen bg-gradient-to-br from-cyan-300 via-slate-300 to-cyan-300 text-slate-800 text-sm">
 
   <!-- হেডার: টাইটেল, ভাষা ট্যাব, ইউজার/লগিন/লগআউট -->
-  <header class="sticky top-0 z-30 bg-white/50 backdrop-blur-md border-b border-white/70">
+  <header class="sticky top-0 z-30 bg-gradient-to-br from-white/70 to-cyan-100/40 backdrop-blur-md border-b border-white/70">
     <div class="max-w-7xl mx-auto px-3 py-3 flex flex-wrap items-center justify-between gap-3">
       <h1 class="text-lg font-bold text-cyan-900">Contact Directory</h1>
       <div class="flex items-center gap-2">
@@ -28,34 +29,34 @@
       </div>
       <div class="flex items-center gap-3">
         <span id="who" class="text-cyan-900"></span>
-        <button id="b-login" class="px-4 py-1.5 bg-cyan-600 text-white hover:bg-cyan-700">লগিন</button>
-        <button id="b-logout" class="hidden px-4 py-1.5 border border-cyan-600 hover:bg-white/60">লগআউট</button>
+        <button id="b-login" class="px-4 py-1.5 bg-gradient-to-r from-cyan-500 to-sky-600 text-white hover:from-cyan-600 hover:to-sky-700">Log In</button>
+        <button id="b-logout" class="hidden px-4 py-1.5 bg-gradient-to-r from-red-500 to-red-600 text-white hover:from-red-600 hover:to-red-700">Log Out</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-full mx-auto px-3 p-4 grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
+  <main class="max-w-full mx-auto p-4 py-4 grid grid-cols-1 lg:grid-cols-3 gap-2 items-start">
     <!-- লেফট সেকশন (১/৩): প্রোফাইল প্যানেল, লগিনের পর দেখা যায় -->
-    <section id="profile" class="hidden lg:col-span-1 lg:sticky lg:top-20 bg-white/50 backdrop-blur-md border border-white/70 shadow-lg p-4">
+    <section id="profile" class="hidden lg:col-span-1 lg:sticky lg:top-20 bg-gradient-to-br from-white/70 to-cyan-100/40 backdrop-blur-md border border-white/70 shadow-lg p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h2 class="font-bold text-cyan-900">আমার প্রোফাইল / My Profile</h2>
         <div class="flex gap-2">
-          <button id="b-edit" class="px-3 py-1.5 bg-cyan-600 text-white hover:bg-cyan-700">তথ্য আপডেট</button>
+          <button id="b-edit" class="px-3 py-1.5 bg-gradient-to-r from-cyan-500 to-sky-600 text-white hover:from-cyan-600 hover:to-sky-700">তথ্য আপডেট</button>
           <button id="b-pass" class="px-3 py-1.5 border border-cyan-600 hover:bg-white/60">পাসওয়ার্ড পরিবর্তন</button>
         </div>
       </div>
-      <dl id="profile-body" class="grid grid-cols-1 gap-y-2"></dl>
+      <dl id="profile-body" class="grid grid-cols-2 gap-x-4 gap-y-2"></dl>
     </section>
 
     <!-- রাইট সেকশন (২/৩): সার্চ, ডাউনলোড ও মূল টেবিল -->
-    <section id="dash" class="hidden lg:col-span-3 min-w-0 bg-white/50 backdrop-blur-md border border-white/70 shadow-lg p-4">
+    <section id="dash" class="hidden lg:col-span-2 min-w-0 bg-gradient-to-br from-white/70 to-cyan-100/40 backdrop-blur-md border border-white/70 shadow-lg p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <input id="q" type="search" placeholder="Search..." class="w-full sm:w-72 border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
-        <button id="b-dl" class="px-4 py-2 bg-cyan-600 text-white hover:bg-cyan-700">ডাউনলোড / Download</button>
+        <button id="b-dl" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-sky-600 text-white hover:from-cyan-600 hover:to-sky-700">ডাউনলোড / Download</button>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full min-w-[900px] text-left border-collapse">
-          <thead id="thead" class="bg-cyan-600/90 text-white"></thead>
+          <thead id="thead" class="bg-gradient-to-r from-cyan-600 to-sky-600 text-white"></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
@@ -66,18 +67,32 @@
 
   <!-- মডাল: লগিন -->
   <div id="m-login" class="modal hidden fixed inset-0 z-40 items-center justify-center bg-sky-950/40 backdrop-blur-sm p-4">
-    <form id="f-login" class="w-full max-w-sm bg-white/70 backdrop-blur-xl border border-white shadow-2xl p-5 space-y-3">
+    <form id="f-login" class="w-full max-w-sm bg-gradient-to-br from-white/80 to-sky-100/60 backdrop-blur-xl border border-white shadow-2xl p-5 space-y-3">
       <h3 class="font-bold text-cyan-900 text-base">Login</h3>
       <input id="l-mobile" required placeholder="Mobile Number" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
       <input id="l-ap" required placeholder="ID Number" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
       <input id="l-pass" type="password" required placeholder="Password" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
-      <button class="w-full py-2 bg-cyan-600 text-white hover:bg-cyan-700">Login</button>
+      <button class="w-full py-2 bg-gradient-to-r from-cyan-500 to-sky-600 text-white hover:from-cyan-600 hover:to-sky-700">Login</button>
+      <button type="button" id="b-to-reg" class="w-full py-1 underline text-cyan-800">New user? Register</button>
+    </form>
+  </div>
+
+  <!-- মডাল: ইউজার রেজিস্ট্রেশন (মোবাইল, পরিচিতি নম্বর, পাসওয়ার্ড, পুনরায় পাসওয়ার্ড) -->
+  <div id="m-reg" class="modal hidden fixed inset-0 z-40 items-center justify-center bg-sky-950/40 backdrop-blur-sm p-4">
+    <form id="f-reg" class="w-full max-w-sm bg-gradient-to-br from-white/80 to-sky-100/60 backdrop-blur-xl border border-white shadow-2xl p-5 space-y-3">
+      <h3 class="font-bold text-cyan-900 text-base">Register</h3>
+      <input id="r-mobile" required placeholder="Mobile Number" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
+      <input id="r-ap" required placeholder="ID Number" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
+      <input id="r-pass" type="password" required placeholder="Password" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
+      <input id="r-pass2" type="password" required placeholder="Re-enter Password" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
+      <button class="w-full py-2 bg-gradient-to-r from-cyan-500 to-sky-600 text-white hover:from-cyan-600 hover:to-sky-700">Register</button>
+      <button type="button" id="b-to-login" class="w-full py-1 underline text-cyan-800">Already registered? Login</button>
     </form>
   </div>
 
   <!-- মডাল: ভিউ (একটি রেকর্ডের সব তথ্য) -->
   <div id="m-view" class="modal hidden fixed inset-0 z-40 items-center justify-center bg-sky-950/40 backdrop-blur-sm p-4">
-    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white/70 backdrop-blur-xl border border-white shadow-2xl p-5">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white/80 to-sky-100/60 backdrop-blur-xl border border-white shadow-2xl p-5">
       <div class="flex justify-between mb-3"><h3 class="font-bold text-cyan-900 text-base">বিস্তারিত / Details</h3>
         <button data-close class="px-2 hover:bg-white/60">✕</button></div>
       <dl id="view-body" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2"></dl>
@@ -86,43 +101,43 @@
 
   <!-- মডাল: প্রোফাইল এডিট (ফিল্ড app.js দিয়ে তৈরি) -->
   <div id="m-edit" class="modal hidden fixed inset-0 z-40 items-center justify-center bg-sky-950/40 backdrop-blur-sm p-4">
-    <form id="f-edit" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white/70 backdrop-blur-xl border border-white shadow-2xl p-5">
+    <form id="f-edit" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white/80 to-sky-100/60 backdrop-blur-xl border border-white shadow-2xl p-5">
       <div class="flex justify-between mb-3"><h3 class="font-bold text-cyan-900 text-base">তথ্য আপডেট</h3>
         <button type="button" data-close class="px-2 hover:bg-white/60">✕</button></div>
       <div id="edit-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       <p class="text-xs mt-2 text-cyan-900">* চিহ্নিত ঘর বাধ্যতামূলক</p>
-      <button class="w-full mt-3 py-2 bg-cyan-600 text-white hover:bg-cyan-700">সেভ করুন</button>
+      <button class="w-full mt-3 py-2 bg-gradient-to-r from-cyan-500 to-sky-600 text-white hover:from-cyan-600 hover:to-sky-700">সেভ করুন</button>
     </form>
   </div>
 
   <!-- মডাল: পাসওয়ার্ড পরিবর্তন -->
   <div id="m-pass" class="modal hidden fixed inset-0 z-40 items-center justify-center bg-sky-950/40 backdrop-blur-sm p-4">
-    <form id="f-pass" class="w-full max-w-sm bg-white/70 backdrop-blur-xl border border-white shadow-2xl p-5 space-y-3">
+    <form id="f-pass" class="w-full max-w-sm bg-gradient-to-br from-white/80 to-sky-100/60 backdrop-blur-xl border border-white shadow-2xl p-5 space-y-3">
       <div class="flex justify-between"><h3 class="font-bold text-cyan-900 text-base">পাসওয়ার্ড পরিবর্তন</h3>
         <button type="button" data-close class="px-2 hover:bg-white/60">✕</button></div>
       <input id="p-new" type="password" required placeholder="নতুন পাসওয়ার্ড" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
       <input id="p-new2" type="password" required placeholder="পুনরায় নতুন পাসওয়ার্ড" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600">
-      <button class="w-full py-2 bg-cyan-600 text-white hover:bg-cyan-700">পরিবর্তন করুন</button>
+      <button class="w-full py-2 bg-gradient-to-r from-cyan-500 to-sky-600 text-white hover:from-cyan-600 hover:to-sky-700">পরিবর্তন করুন</button>
     </form>
   </div>
 
   <!-- মডাল: ডিলিট নিশ্চিতকরণ (বাক্যটি টাইপ করতে হবে, পেস্ট বন্ধ) -->
   <div id="m-del" class="modal hidden fixed inset-0 z-40 items-center justify-center bg-sky-950/40 backdrop-blur-sm p-4">
-    <form id="f-del" class="w-full max-w-md bg-white/70 backdrop-blur-xl border border-white shadow-2xl p-5 space-y-3">
+    <form id="f-del" class="w-full max-w-md bg-gradient-to-br from-white/80 to-sky-100/60 backdrop-blur-xl border border-white shadow-2xl p-5 space-y-3">
       <h3 class="font-bold text-red-700 text-base">রেকর্ড ডিলিট</h3>
       <p>নিশ্চিত হতে নিচের বাক্যটি হুবহু টাইপ করুন (কপি-পেস্ট চলবে না):</p>
       <p class="font-bold select-none bg-white/60 border border-sky-400 px-3 py-2">Yes, I am sure to delete this record</p>
       <input id="d-input" autocomplete="off" class="w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-red-600">
       <div class="flex gap-2">
         <button type="button" data-close class="flex-1 py-2 border border-cyan-600 hover:bg-white/60">বাতিল</button>
-        <button id="d-ok" disabled class="flex-1 py-2 bg-red-600 text-white disabled:opacity-40 disabled:cursor-not-allowed">ডিলিট করুন</button>
+        <button id="d-ok" disabled class="flex-1 py-2 bg-gradient-to-r from-red-500 to-rose-600 text-white disabled:opacity-40 disabled:cursor-not-allowed">ডিলিট করুন</button>
       </div>
     </form>
   </div>
 
   <!-- মডাল: ডাউনলোড (বাংলা = সাদাকালো, English = রেড) -->
-  <div id="m-dl" class="modal hidden fixed inset-0 z-40 items-center justify-center bg-sky-950/40 backdrop-blur-sm p-4">
-    <div id="dl-panel" class="w-full max-w-lg max-h-[90vh] overflow-y-auto border shadow-2xl p-5 space-y-4">
+  <div id="m-dl" class="modal hidden fixed inset-0 z-40 items-center justify-center bg-sky-950/40 backdrop-blur-md p-4 w-full">
+    <div id="dl-panel" class="w-full max-w-5xl max-h-[90vh] overflow-y-auto border shadow-2xl p-5 space-y-4">
       <div class="flex justify-between"><h3 id="dl-title" class="font-bold text-base"></h3>
         <button data-close class="px-2">✕</button></div>
       <div class="flex gap-4">
@@ -131,9 +146,14 @@
       </div>
       <label class="flex items-center gap-2 font-bold"><input type="checkbox" id="dl-all" checked> <span id="dl-all-t"></span></label>
       <div id="dl-cols" class="grid grid-cols-2 gap-2"></div>
+      <!-- PDF হেডিং (৪টি শিরোনাম): ফিল্ড/ভ্যালু লেখা, রং, ফন্ট সাইজ ও জাস্টিফিকেশন; app.js এর initHead() দিয়ে তৈরি -->
+      <details class="border border-current p-2">
+        <summary class="cursor-pointer font-bold bg-gradient-to-r from-cyan-500 to-sky-600 text-white hover:from-cyan-600 hover:to-sky-700 p-4">PDF Heading / PDF হেডিং</summary>
+        <div id="dl-head" class="space-y-2 mt-2"></div>
+      </details>
       <div class="flex gap-2">
-        <button id="dl-xlsx" class="dl-btn flex-1 py-2">Excel</button>
-        <button id="dl-pdf" class="dl-btn flex-1 py-2">PDF</button>
+        <button id="dl-xlsx" class="dl-btn flex-1 py-2 hover:bg-green-500">Excel</button>
+        <button id="dl-pdf" class="dl-btn flex-1 py-2 hover:bg-green-500">PDF</button>
       </div>
     </div>
   </div>
@@ -141,7 +161,8 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
