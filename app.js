@@ -3,8 +3,7 @@
  * ব্যাকএন্ড: Code.gs (Google Apps Script)। নিচের API_URL এ ওয়েব অ্যাপ URL বসান।
  */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwKy7VPGhQ3je-aCLLsMDlFYAn7hq7Jt9XoVGaQRsg-N0v30LtaZsjezs58HEAXRmEU/exec';
-// https://script.google.com/macros/s/AKfycbwKy7VPGhQ3je-aCLLsMDlFYAn7hq7Jt9XoVGaQRsg-N0v30LtaZsjezs58HEAXRmEU/exec 
-
+// https://script.google.com/macros/s/AKfycbwKy7VPGhQ3je-aCLLsMDlFYAn7hq7Jt9XoVGaQRsg-N0v30LtaZsjezs58HEAXRmEU/exec
 const SALT = 'apsap-cms-v1:'; // Code.gs এর SALT এর সাথে মিল থাকতে হবে
 const DEL_PHRASE = 'Yes, I am sure to delete this record';
 const IN = 'w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600'; // ইনপুট ক্লাস
@@ -31,11 +30,11 @@ const FIELDS = [
 
 // ডাউনলোড মডালের থিম ক্লাস: বাংলা = সাদাকালো, English = রেড
 const THEME = {
-  bn: { panel: 'bg-gradient-to-br from-white to-slate-300 text-black border-black', btn: 'bg-gradient-to-r from-cyan-500 to-green-600 text-white hover:from-cyan-600 hover:to-green-700' },
-  en: { panel: 'bg-gradient-to-br from-cyan-50 to-cyan-200 text-cyan-900 border-cyan-600', btn: 'bg-gradient-to-r from-slate-600 to-rose-500 text-white hover:from-slate-700 hover:to-slate-600' }
+  bn: { panel: 'bg-gradient-to-br from-white to-neutral-300 text-black border-black', btn: 'bg-gradient-to-r from-black to-neutral-600 text-white' },
+  en: { panel: 'bg-gradient-to-br from-red-50 to-red-200 text-red-900 border-red-600', btn: 'bg-gradient-to-r from-red-600 to-rose-500 text-white' }
 };
 
-let S = { me: null, auth: null, rows: [], lang: 'bn', q: '', delId: null }; // অ্যাপ স্টেট
+let S = { me: null, auth: null, rows: [], lang: 'bn', q: '', delId: null, dir: 'asc' }; // অ্যাপ স্টেট
 
 /* ---------- ইউটিলিটি ---------- */
 
@@ -67,7 +66,7 @@ const Sw = Swal.mixin({ customClass: { popup: '!rounded-none', confirmButton: '!
 
 /** ডেস্ক্রিপশন: সার্ভারে অ্যাকশন পাঠায়; লোডিং ও এরর অ্যালার্ট দেখায়; ব্যর্থ হলে null ফেরত দেয়। */
 async function call(action, data) {
-  Sw.fire({ title: 'wait for a while...', allowOutsideClick: false, showConfirmButton: false, didOpen: () => Swal.showLoading() });
+  Sw.fire({ title: 'অপেক্ষা করুন...', allowOutsideClick: false, showConfirmButton: false, didOpen: () => Swal.showLoading() });
   try {
     const r = await $.ajax({ url: API_URL, method: 'POST', contentType: 'text/plain;charset=utf-8', dataType: 'json',
       data: JSON.stringify({ action, auth: S.auth, data: data || {} }) });
@@ -99,7 +98,14 @@ function dlList(r, extra) {
   return items.map(([k, l]) => `<div><dt class="text-xs text-cyan-800">${l}</dt><dd class="font-bold break-words">${esc(r[k]) || '—'}</dd></div>`).join('');
 }
 
-/** ডেস্ক্রিপশন: পুরো পেজ আবার আঁকে — হেডার, প্রোফাইল, টেবিল। */
+/** ডেস্ক্রিপশন: পরিচিতি নম্বর অনুযায়ী সাজানো রো (S.dir: asc = ছোট→বড়, desc = বড়→ছোট)।
+ *  সংখ্যা হিসেবে তুলনা হয়; ফাঁকা নম্বর সবসময় শেষে। টেবিল, Excel ও PDF তিনটিই এটি ব্যবহার করে। */
+function sortedRows() {
+  const d = S.dir === 'asc' ? 1 : -1;
+  return [...S.rows].sort((a, b) => !a.ap_id_no ? 1 : !b.ap_id_no ? -1 : d * a.ap_id_no.localeCompare(b.ap_id_no, undefined, { numeric: true }));
+}
+
+/** ডেস্ক্রিপশন: পুরো পেজ আবার আঁকে — হেডার, প্রোফাইল, টেবিল (পরিচিতি নম্বরে সর্ট করা, বামে ক্রম কলামসহ)। */
 function render() {
   const on = !!S.me, adm = on && S.me.user_type === 'admin', L = S.lang;
   // ভাষা ট্যাবের সক্রিয় স্টাইল
@@ -110,19 +116,22 @@ function render() {
   if (!on) return;
   $('#profile-body').html(dlList(S.me, true));
 
+  // সর্টযোগ্য হেডার: ক্লিকে asc ↔ desc; ↑ = ছোট থেকে বড়, ↓ = বড় থেকে ছোট
+  const thSort = f => `<th class="px-3 py-2 font-bold whitespace-nowrap"><button data-sort title="Sort" class="flex items-center gap-1 font-bold hover:underline">${f}<span class="text-base leading-none">${S.dir === 'asc' ? '↑' : '↓'}</span></button></th>`;
   const th = f => `<th class="px-3 py-2 font-bold whitespace-nowrap">${f}</th>`;
-  $('#thead').html('<tr>' + FIELDS.map(f => th(f[L])).join('') + th(L === 'bn' ? 'একশন' : 'Action') + '</tr>');
+  $('#thead').html('<tr>' + th(L === 'bn' ? 'ক্রম' : 'SL') + FIELDS.map(f => f.k === 'ap_id_no' ? thSort(f[L]) : th(f[L])).join('') + th(L === 'bn' ? 'একশন' : 'Action') + '</tr>');
 
   const q = S.q.toLowerCase();
   const q2 = bn2en(q); // বাংলা/ইংরেজি দুই অঙ্কেই সার্চ চলবে
-  const list = S.rows.filter(r => !q || FIELDS.some(f => { const h = (val(r, f, L) + ' ' + (r[f.k] || '')).toLowerCase(); return h.includes(q) || h.includes(q2); }));
+  const list = sortedRows().filter(r => !q || FIELDS.some(f => { const h = (val(r, f, L) + ' ' + (r[f.k] || '')).toLowerCase(); return h.includes(q) || h.includes(q2); }));
   const act = r => `<button data-view="${esc(r.ID)}" class="underline text-cyan-800 hover:text-cyan-950">${L === 'bn' ? 'দেখুন' : 'View'}</button>` +
     (adm ? ` <button data-reset="${esc(r.ID)}" class="underline text-amber-700 ml-2">${L === 'bn' ? 'পাসওয়ার্ড রিসেট' : 'Reset password'}</button>` +
       ` <button data-del="${esc(r.ID)}" class="underline text-red-700 ml-2">${L === 'bn' ? 'ডিলিট' : 'Delete'}</button>` : '');
-  $('#tbody').html(list.length ? list.map(r => '<tr class="border-b border-sky-200 hover:bg-white/50">' +
+  $('#tbody').html(list.length ? list.map((r, i) => '<tr class="border-b border-sky-200 hover:bg-white/50">' +
+    `<td class="px-3 py-2 align-top whitespace-nowrap">${L === 'bn' ? en2bn(i + 1) : i + 1}</td>` + // ক্রম (শুধু ওয়েব পেজে)
     FIELDS.map(f => `<td class="px-3 py-2 align-top">${esc(val(r, f, L))}</td>`).join('') +
     `<td class="px-3 py-2 align-top whitespace-nowrap">${act(r)}</td></tr>`).join('')
-    : `<tr><td colspan="${FIELDS.length + 1}" class="px-3 py-6 text-center">No data</td></tr>`);
+    : `<tr><td colspan="${FIELDS.length + 2}" class="px-3 py-6 text-center">No data</td></tr>`);
 }
 
 /** ডেস্ক্রিপশন: সার্ভার থেকে সব রো এনে নিজের তথ্য রিফ্রেশ করে রেন্ডার করে। */
@@ -172,6 +181,9 @@ $('#f-reg').on('submit', async e => {
 });
 
 /* ---------- ড্যাশবোর্ড ইভেন্ট ---------- */
+
+/** ডেস্ক্রিপশন: পরিচিতি নম্বরের হেডারে ক্লিক করলে সর্টের দিক উল্টে যায়। */
+$(document).on('click', '[data-sort]', () => { S.dir = S.dir === 'asc' ? 'desc' : 'asc'; render(); });
 
 /** ডেস্ক্রিপশন: ভাষা ট্যাব ও সার্চ। */
 $('.tab').on('click', function () { S.lang = $(this).data('lang'); render(); });
@@ -270,7 +282,7 @@ $(document).on('change', '.dl-c', function () { $('#dl-all').prop('checked', $('
 function dlData() {
   const L = dlLang(), ks = $('.dl-c:checked').map((_, x) => x.value).get(), fs = FIELDS.filter(f => ks.includes(f.k));
   if (!fs.length) { Sw.fire('কলাম নির্বাচন করুন', 'কমপক্ষে একটি কলাম বেছে নিন', 'warning'); return null; }
-  return { head: fs.map(f => f[L]), body: S.rows.map(r => fs.map(f => val(r, f, L))) };
+  return { head: fs.map(f => f[L]), body: sortedRows().map(r => fs.map(f => val(r, f, L))) };
 }
 
 /** ডেস্ক্রিপশন: Excel (.xlsx) ডাউনলোড (SheetJS)। */
@@ -370,8 +382,20 @@ $('#dl-pdf').on('click', async () => {
 /* ---------- শুরু ---------- */
 
 /** ডেস্ক্রিপশন: পেজ লোডে সেভ করা সেশন থাকলে অটো লগিন, নইলে লগিন মডাল। */
+/** ডেস্ক্রিপশন: সব পাসওয়ার্ড ঘরে Show/Hide বাটন যোগ করে (ঘর র‍্যাপারে মুড়ে ডানদিকে বাটন বসায়)। */
+function initPassToggle() {
+  $('input[type=password]').each(function () {
+    const inp = $(this).addClass('pr-14').wrap('<div class="relative"></div>');
+    $('<button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs underline text-cyan-800">Show</button>')
+      .insertAfter(inp).on('click', function () {
+        const show = inp.attr('type') === 'password';
+        inp.attr('type', show ? 'text' : 'password'); $(this).text(show ? 'Hide' : 'Show');
+      });
+  });
+}
+
 (async function init() {
-  initHead(); render();
+  initHead(); initPassToggle(); render();
   const s = sessionStorage.getItem('auth');
   if (s) {
     S.auth = JSON.parse(s);
