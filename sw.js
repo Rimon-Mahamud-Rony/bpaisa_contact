@@ -4,8 +4,8 @@
  * Google Apps Script (ডাটা API) রিকোয়েস্ট কখনো ক্যাশ হয় না, ডাটা সবসময় লাইভ।
  * কোড আপডেট করলে VERSION বদলান, নইলে ফোনে পুরোনো ফাইল দেখাতে পারে।
  */
-const VERSION = 'cms-v2';
-const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'bpaisa.jpeg'];
+const VERSION = 'cms-v1';
+const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
