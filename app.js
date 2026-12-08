@@ -405,3 +405,6 @@ function initPassToggle() {
   }
   openM('#m-login');
 })();
+
+/** ডেস্ক্রিপশন: PWA সার্ভিস ওয়ার্কার রেজিস্টার (HTTPS বা localhost এ কাজ করে); ব্যর্থ হলে অ্যাপ স্বাভাবিক চলে। */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
