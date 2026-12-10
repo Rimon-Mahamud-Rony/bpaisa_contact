@@ -5,7 +5,7 @@
 const API_URL = 'https://script.google.com/macros/s/AKfycbwKy7VPGhQ3je-aCLLsMDlFYAn7hq7Jt9XoVGaQRsg-N0v30LtaZsjezs58HEAXRmEU/exec';
 // https://script.google.com/macros/s/AKfycbwKy7VPGhQ3je-aCLLsMDlFYAn7hq7Jt9XoVGaQRsg-N0v30LtaZsjezs58HEAXRmEU/exec
 const SALT = 'apsap-cms-v1:'; // Code.gs এর SALT এর সাথে মিল থাকতে হবে
-const DEL_PHRASE = 'Yes, I am sure to delete this record';
+const DEL_PHRASE = 'Yes, I am sure to delete this profile';
 const IN = 'w-full border border-sky-400 bg-white/70 px-3 py-2 outline-none focus:border-cyan-600'; // ইনপুট ক্লাস
 
 // ফর্ম/ভিউয়ের সব ফিল্ড: [কী, লেবেল, বাধ্যতামূলক?]
